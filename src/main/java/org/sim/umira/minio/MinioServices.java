@@ -81,6 +81,7 @@ public class MinioServices {
                     GetObjectArgs.builder()
                             .bucket(bucketName)
                             .object(url)
+                            .region("us-east-1")
                             .build());
 
         } catch (Exception e) {
