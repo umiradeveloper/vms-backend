@@ -672,15 +672,20 @@ public class VendorRes {
     public Response getFile(
             @QueryParam("id") String id) {
         VmsVendorDetailEntity vme = VmsVendorDetailEntity.findById(id);
-        System.out.println(vme.url_dokumen);
+        if (vme == null || vme.url_dokumen == null || vme.url_dokumen.isBlank()) {
+            throw new jakarta.ws.rs.NotFoundException("Dokumen tidak ditemukan");
+        }
         try {
             //  String baseDir = System.getProperty("user.dir"); // direktori saat jar dijalankan
 
             // InputStream imageStream = Files.newInputStream(Paths.get(baseDir, vme.url_dokumen));
             InputStream file = minio.getFile(vme.url_dokumen);
             return Response.ok(file).build();
+        } catch (jakarta.ws.rs.WebApplicationException e) {
+            // diteruskan apa adanya (mis. 404 dari MinioServices), bukan dibungkus jadi java.lang.InternalError
+            throw e;
         } catch (Exception e) {
-            throw new InternalError("Cant get file");
+            throw new jakarta.ws.rs.InternalServerErrorException("Gagal mengambil file: " + e.getMessage());
         }
 
     }
