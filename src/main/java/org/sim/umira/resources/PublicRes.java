@@ -58,10 +58,14 @@ public class PublicRes {
     public Response getVendorAll(
         @QueryParam("key") String key
     ){
+
+        if (key == null || key.isBlank()) {
+            throw new UnauthorizedException("Key harus di isi");
+        }
         if(key.equals("")){
             throw new UnauthorizedException("Key harus di isi");
         }
-        if(key.equalsIgnoreCase(key_erp)){
+        if(key.trim().equalsIgnoreCase(key_erp.trim())){
             throw new UnauthorizedException("Key tidak sesuai");
         }
         try {
