@@ -65,7 +65,8 @@ public class PublicRes {
         if(key.equals("")){
             throw new UnauthorizedException("Key harus di isi");
         }
-        if(key.trim().equalsIgnoreCase(key_erp.trim())){
+        if (key == null || key_erp == null ||
+            !key.trim().equalsIgnoreCase(key_erp.trim())) {
             throw new UnauthorizedException("Key tidak sesuai");
         }
         try {
