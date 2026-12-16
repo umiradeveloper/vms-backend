@@ -51,7 +51,7 @@ public class PublicRes {
         
     }
 
-    public record fieldVendorResponse(String vendor_code, String nama_perusahaan, String npwp, String phone, String payment_term){}
+    public record fieldVendorResponse(String vendor_code, String nama_perusahaan, String npwp, String phone, String payment_term, String category, String email){}
 
     @GET
     @Path("/vendor-all")
@@ -76,7 +76,7 @@ public class PublicRes {
 
             for(VmsVendorEntity ven: vv){
                 String id_vendor = ven.id_vendor.substring(ven.id_vendor.length() - 5);
-                vendorResponse.add(new fieldVendorResponse(id_vendor, ven.nama_perusahaan, ven.no_skt, ven.no_hp_pic, "top"));
+                vendorResponse.add(new fieldVendorResponse(id_vendor, ven.nama_perusahaan, ven.no_skt, ven.no_hp_pic, "top", ven.kategori, ven.email_pic));
             }
              return Response.ok().entity(ResponseHandler.ok("Vendor All", vendorResponse)).build();
         } catch (Exception e) {
