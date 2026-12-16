@@ -81,7 +81,7 @@ public class PublicRes {
 
             for(VmsVendorEntity ven: vv){
                 String id_vendor = ven.id_vendor.substring(ven.id_vendor.length() - 5);
-                vendorResponse.add(new fieldVendorResponse(id_vendor, ven.nama_perusahaan, ven.no_skt, ven.no_hp_pic, "top", ven.kategori, ven.email_pic));
+                vendorResponse.add(new fieldVendorResponse(id_vendor, ven.nama_perusahaan, ven.no_skt, ven.no_hp_pic, "top", ven.kategori+" ("+ven.spesialisasi+")", ven.email_pic));
             }
              return Response.ok().entity(ResponseHandler.ok("Vendor All", vendorResponse)).build();
         } catch (Exception e) {
